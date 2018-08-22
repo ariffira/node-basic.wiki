@@ -31,7 +31,7 @@ To use module : `require(); //a function includes module for you`
 Lets create a helloModule.js file and play with build in module 'http' and then create your own module and test it:
 
 ```
-// include a build in variable
+// include a build in module
 var httpModule = require('http');
 var portNumber = 3000;
 
