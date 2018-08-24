@@ -3,6 +3,7 @@
 * Non-blocking and faster
 * free to use and extension ".js"
 * Event-driven
+* made in js+c++ code, so you can use c++ similar code with Js code ;p
 
 **NVM(Node Version Manager):**
 
@@ -11,6 +12,17 @@ Why needed?
 * possible to check that your app can work with other nodejs version. you can test, fix bug this way. You can check other developers work and try to fix errors
 * save time for developers
 * easy to work with many clients
+* commands like: 
+
+`nvm install nodeVersion` 
+
+`nvm use nodeVersion` //the version you want to use
+
+`nvm alias default nodeVersion` // then later u can call `nvm use default`
+
+`nvm alias myTest nodeVersion`
+
+`nvm ls`
 
 **NPM(Node Package Manager):**
 * package manager or modules set of JS library
@@ -23,9 +35,49 @@ Important links:
 * [NodeJS](https://nodejs.org/en/)
 * [some source to read](https://www.keycdn.com/blog/node-version-manager/)
 
-**Outline of the tute:**
-* Modules
-* 
+After installing nodejs we can play with it from console as **`node`** command as below:
+
+```
+>node
+> 1+1
+2
+> var x =5
+undefined
+> x
+5
+> var x=9; x;
+9
+> x+10
+19
+> var today = new Date()
+undefined
+> today
+2018-08-24T19:52:58.173Z
+> for (var i=0; i<10; i++) {
+... console.log('Print my number:'+i);
+... }
+Print my number:0
+Print my number:1
+Print my number:2
+Print my number:3
+Print my number:4
+Print my number:5
+Print my number:6
+Print my number:7
+Print my number:8
+Print my number:9
+undefined
+> function saySomeThing(data) {
+... console.log(data);
+... }
+undefined
+> saySomeThing('Hello Arif')
+Hello Arif
+undefined
+> saySomeThing(100)
+100
+undefined
+```
 
 **Modules**
 
@@ -66,7 +118,130 @@ const server = httpModule.createServer((request, response) => {
   // header, body will be here
 });
 ```
-**Check the myModule/index.js code now. And create more module yourself like me**
+**Check the myModule/index.js code now. And create more module yourself like me. Ask me if you do not understand the code**
+
+Lets check FileSytem module 'fs' from my git code. There I have create, update, delete and Rename functionalities of file.
+
+Now create a file called `server.js` which we will use later also. This file has same code we did before but it has also hostName like 'localhost' 127.0.0.1 as your host with port 5000. That means you call localhost:5000 and it will work as your **server ** in port 5000. 
+
+```
+...
+const myHost = 'localhost'; //127.0.0.1
+const portNumber = 5000;
+
+// create a server with http
+const server = http.createServer(function (request, response) {
+    response.writeHead(200, {'Content-Type': 'text/html'});
+    response.end('My Server Works fine');
+});
+
+server.listen(portNumber, myHost, () => {
+    console.log('My Server is running on port:' + portNumber);
+});
+```
+
+You may notice now after running the server like `node server` it shows console data in console without going to the browser. Because now we defined our host also. ;)
+
+**Try to do below code snippets**
+
+**Read a Html file**
+
+```
+const http = require('http');
+const fs = require('fs');
+const myHost = 'localhost'; //127.0.0.1
+const portNumber = 5000;
+
+fs.readFile('htmlRead/index.html', (err, html) => {
+    if (err) {
+        throw err;
+    }
+
+    // create a server with http
+    const server = http.createServer(function (request, response) {
+        response.writeHead(200, {'Content-Type': 'text/html'});
+        response.write(html);
+        response.end('I am reading you Html');
+    });
+
+    server.listen(portNumber, myHost, () => {
+        console.log('My Server is running on port:' + portNumber + ' and HostName: ' + myHost);
+    });
+});
+```
+
+Now create some routes for node js web app as below:
+
+* Url module: can parse the url path and pathname after localhost:5000
+* here we have home page and about you page as routes
+
+Steps:
+
+create a routingNode directory and in their create * index.js(our server), * fileRead.js(our module), * home.html and * aboutUs.html files.
+
+`routingNode/index.js // copy code from server.js file we created initially and add below code their`
+
+```
+...
+var url = require('url');
+var fileRead = require('./fileRead');
+...
+
+// create a server with http
+const server = http.createServer(function (request, response) {
+ ......
+     var path = url.parse(request.url).pathname;
+         // routes
+    switch (path) {
+        case '/':
+            fileRead.fileRead('routingNode/home.html', response);
+            break;
+        case '/aboutus':
+            fileRead.fileRead('routingNode/aboutUs.html', response);
+            break;
+        default:
+            response.writeHead(404);
+            response.write('Route not defined');
+            response.end();
+    }
+});
+....
+```
+
+Now create a module called `routingNode/fileRead.js` and add below codes:
+
+```
+const fs = require('fs');
+
+function fileRead(path, response) {
+    fs.readFile(path, (err, file) => {
+        if (err) {
+            response.writeHead(404);
+            response.write('File not found!');
+        }
+        else {
+            response.write(file);
+        }
+        response.end();
+    });
+}
+
+module.exports.fileRead = fileRead;
+```
+
+Then create two html page as you like. ;)
+
+Thats cool now you know about routes and how it can read html data. There are more nice stuffs like file upload and email system in nodejs. We will start to work on them using expressjs. Please check my other wiki files in this repo.
+
+Thanks
+
+
+
+
+
+
+
+
 
 
 
