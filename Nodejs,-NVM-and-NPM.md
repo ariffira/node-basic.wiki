@@ -231,7 +231,39 @@ module.exports.fileRead = fileRead;
 
 Then create two html page as you like. ;)
 
-Thats cool now you know about routes and how it can read html data. There are more nice stuffs like file upload and email system in nodejs. We will start to work on them using expressjs. Please check my other wiki files in this repo.
+**Asyn or Non-blocking code vs Blocking code:**
+
+Nodejs is famous for asynchronous call which means non-blocking code that we discussed initially. Now lets look at some sample code to understand it far better. I already used non-blocking code in my previous code. Did you notice? Ok you will after read this. 
+
+> The main difference in short is non-blocking code has callBack and blocking code has no callback
+
+Lets see a synchronous blocking code which will load console slower and then told you about the callback **(check my asynCode folder)**
+
+```
+// reading a file as Synchronous call
+const fileData = fs.readFile('./htmlRead/index.html');//this has no callback, so code is wait or block here to finish this
+```
+
+So you will see something like: 
+
+`Calling an asynchronous function without callback is deprecated.`
+
+Now check the same code using callback functions that will not show you any problems and in browser loading is faster without any error.
+
+```
+    // reading a file as Asynchronous call/ non blocking by a call back
+    const fileData = fs.readFile('./htmlRead/index.html', (error, data) => { //this arrow function is callback function
+        if (error) {
+            throw error;
+        }
+        response.write(data);
+        response.end('This is a non-blocking/asyn call....');
+    });
+```
+
+> Do not use sync and async code together... it will crash your app 💣 
+
+Thats cool now you know about routes and how it can read html data and also about asynchronous code. There are more nice stuffs like file upload and email system in nodejs. We will start to work on them using expressjs. Please check my other wiki files in this repo.
 
 Thanks
 
