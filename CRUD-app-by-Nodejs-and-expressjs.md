@@ -177,7 +177,7 @@ app.use('/myRoutes', myRoutes);
 
 Now if you see we have imported myRoutes and all its routes inside this app.js and use it as /myRoutes
 
-If we browse now as **localhost:3000/contact it will not work ** because this route will start from **localhost:3000/myRoutes** that means we need to browse this as **localhost:3000/myRoutes/contact** 
+If we browse now as **localhost:3000/contact it will not work** because this route will start from **localhost:3000/myRoutes** that means we need to browse this as **localhost:3000/myRoutes/contact** 
 
 This is very smarter way to handle routes in separate file and also easy to maintain and control this way. 
 
