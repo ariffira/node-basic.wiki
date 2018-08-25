@@ -18,15 +18,15 @@ Open a directory of your choice. For me I have directory called node-basic alrea
 Do as below like i did:
 
 ```
-**package name: (basic) node-basic-app** //give your app name
-**version: (1.0.0)** //keep empty
-**description: nodejs mongodb express basic app** //give some description of the app
-**entry point: (helloNode.js) app.js** //app or index is better
-**test command:** //keep empty
-**git repository: (https://github.com/ariffira/node-basic.git)**
-**keywords:** //keep empty
-**author: MD Ariful Islam** //give your name
-**license: (ISC)** //keep empty
+package name: (basic) node-basic-app //give your app name
+version: (1.0.0) //keep empty
+description: nodejs mongodb express basic app //give some description of the app
+entry point: (helloNode.js) app.js //app or index is better
+test command: //keep empty
+git repository: (https://github.com/ariffira/node-basic.git)
+keywords: //keep empty
+author: MD Ariful Islam //give your name
+license: (ISC) //keep empty
 ```
 After that it will show you package.json file and ask you to confirm by 'yes'. 
 
@@ -142,12 +142,12 @@ req.params: {"userId": "1"}
 
 You can send any types parameter or data this way.
 
-**Express.Router: **
+**Express.Router:**
 
 * modular and maintainable routes
 * separate routes from app.js or server
 
-Lets create a file inside a routes directory as: **`routes/myRoutes.js`**
+Lets create a file inside a routes directory as: **routes/myRoutes.js**
 
 ```
 var express = require('express');
