@@ -27,13 +27,40 @@ Create a new module  `node-basic/myStream/readStream.js` and  file `node-basic/m
 **Read a Stream module:**
 
 ```
-const http = require('http');
-const myHost = 'localhost'; //127.0.0.1
-const portNumber = 5000;
+const fs = require("fs");
+var somedata = '';
 
+function readStream() {
+    // Create a readable stream
+    const readerStream = fs.createReadStream('myStream/file.txt');
+
+    // Set the encoding to be utf8.
+    readerStream.setEncoding('UTF8');
+
+    // Handle stream events --> data, end, and error
+    readerStream.on('data', function(chunk) {
+        somedata += chunk;
+    });
+
+    readerStream.on('end',function(){
+        console.log(somedata);
+    });
+
+    readerStream.on('error', function(err){
+        console.log(err);
+    });
+    console.log("Successfully read the streaming data from file.txt..............");
+}
+
+module.exports = readStream;
+```
+
+and also index.js as:
+
+```
+....
 // include readStream Module to read stream
 var readStream = require('./readStream');
-
 
 // create a server with http
 const server = http.createServer(function (request, response) {
@@ -41,11 +68,7 @@ const server = http.createServer(function (request, response) {
     response.write('Read Stream works fine!!!');
     readStream();
 });
-
-server.listen(portNumber, myHost, () => {
-    console.log('My Server is running on port:' + portNumber + ' and HostName: ' + myHost);
-});
-
+...
 ```
 
 Open your terminal and check console and also load localhost:5000 and you will see streaming file in console. 
