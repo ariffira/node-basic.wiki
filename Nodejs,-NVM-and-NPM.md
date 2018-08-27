@@ -35,7 +35,7 @@ Important links:
 * [NodeJS](https://nodejs.org/en/)
 * [some source to read](https://www.keycdn.com/blog/node-version-manager/)
 
-After installing nodejs we can play with it from console as **`node`** command as below:
+After installing nodejs we can play with it from REPL (Read Eval Print Loop) console as **`node`** command as below:
 
 ```
 >node
