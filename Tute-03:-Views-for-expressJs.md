@@ -87,6 +87,8 @@ I will use **ejs** to render my html files.
 
 **Setting up template engine for html files**
 
+install ejs: `npm install --save ejs`
+
 ```
 // setting ejs template engine for html file
 // all file inside views folder with html extension can be use
