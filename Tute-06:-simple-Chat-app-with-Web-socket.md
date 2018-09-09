@@ -212,6 +212,12 @@ io.on('connection', function (socket) {
 });
 ```
 
+Check the app now by opening two tabs: localhost:5000/chat and see what happens in console also.
+
+Check my next tute for more updates and functionality on this chat app.
+
+;)
+
 
 
 
