@@ -158,6 +158,113 @@ Try add more and create real form and test.
 </form>
 ```
 
+Lets use template engine "handlebarjs" and setup things like below code:
+
+```
+const path = require("path")
+
+// include express handlebar module
+const exphbs  = require('express-handlebars');
+
+// This is config for render view in `views` folder
+// and use handlebars as template engine here
+app.set('views', path.join(__dirname, 'views'))
+
+// setting default page layouts which is under views/layouts/index.handlebars and view engine as handlebarjs
+app.engine('handlebars', exphbs({defaultLayout: 'index'}));
+app.set('view engine', 'handlebars')
+```
+
+Lets use bootstrap inside index.handlebars file which is default layout in: views/layouts/index.handlebars
+
+Here {{{body}}} will show content for different routes but index file will be fixed and that will make single page application. Create more routes in app.js and more view file like signin, home, register etc.
+
+App.js looks like that now:
+
+```
+// initial page route
+app.get('/', (req, res) => {
+    res.render('registration') // render registration form
+});
+
+// registration form post route
+app.post('/register', (req, res) => {
+    const postData = req.body;
+    console.log(postData);
+    res.redirect('/signin');
+});
+
+// signin  page route
+app.get('/signin', (req, res) => {
+    res.render('signin') // render signin form
+});
+
+// post signin data routes
+app.post('/signin', (req, res)=> {
+    const postData = req.body;
+    console.log(postData);
+    res.redirect('/home');
+});
+
+// homepage routes after login
+app.get('/home', (req, res)=> {
+    res.render('home')
+});
+```
+
+**Please check the code in git tute08**
+
+Now Create a nice form inside register.handlebars which will have registration form.
+
+### Save your form data to Local storage
+
+install local storage: `npm install node-localstorage`
+
+add this:
+
+```
+var LocalStorage = require('node-localstorage').LocalStorage;
+localStorage = new LocalStorage('./userData'); // userData will keep your user 
+```
+
+Then inside app.post('/register') update code like below: 
+
+```
+// post registration form route
+app.post('/register', (req, res) => {
+    const postData = req.body;
+    console.log(postData);
+    localStorage.setItem('user', JSON.stringify(postData));
+    res.redirect('/signin');
+});
+```
+
+Also update signin post route:
+
+```
+// post signin data routes
+app.post('/signin', (req, res)=> {
+    let postData = req.body;
+    console.log(postData.email);
+    // get data from local storage
+    let userFromStore = JSON.parse(localStorage.getItem('user'));
+    console.log(userFromStore.email);
+    // check user access
+    if (postData.email == userFromStore.email) {
+        res.redirect('/home');
+    } else {
+        console.log('Wrong email! Please give right one')
+        res.redirect('/signin');
+    }
+});
+```
+
+Test for others
+
+
+
+
+
 
 
 
