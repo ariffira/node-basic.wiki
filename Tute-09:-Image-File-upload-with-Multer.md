@@ -113,4 +113,31 @@ app.get('/profile/:image', (req, res)=> {
 
 `<img src={{imagePath}} width="300" height="300">`
 
+Homeworks: 
+
+* You can add this to add only image upload: `if (!file.originalname.match(/\.(jpg|jpeg|png|gif)$/))` or
+* You can add filter option in multer storage config like below:
+
+```
+ //A means of ensuring only images are uploaded.
+    filename:........
+    .............,
+    fileFilter: function(req, file, next){
+        if(!file){
+            next();
+        }
+        const image = file.mimetype.startsWith('image/');
+        if(image){
+            console.log('photo uploaded');
+            next(null, true);
+        }else{
+            console.log("file not supported");
+            return next();
+        }
+```
+
+* Use Jimp or any other image resizer to resize your image onClick
+
+
+
 
