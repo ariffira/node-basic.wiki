@@ -72,21 +72,20 @@ app.use(express.static(__dirname + '/public'));
 // file upload routes
 app.post('/upload', upload.single('my-pic'), (req, res) => {
     // get temporary file path or destination
-    const tempPath = req.file.path;
-    // that has to add localstorage or database as profile image
+    const imageName = req.file.filename;
 
-    console.log(tempPath) // check where file uploads
+    console.log(imageName) 
 
     // check file extension name
     const uploadedFileExt = path.extname(req.file.originalname).toLowerCase();
     // console.log(uploadedFileExt);
 
     // rename only jpg file else delete from temporary uploads/
-    if ((uploadedFileExt !== '.jpg') || (uploadedFileExt !== '.png')) {
-        res.redirect('/profile/' + tempPath);
+    if ((uploadedFileExt == '.jpg') || (uploadedFileExt == '.png')) {
+        res.redirect('/profile/' + imageName);
     } else {
         // if not jpg remove file and give a message
-        fs.unlink(tempPath, err => {
+        fs.unlink(req.file.path, err => {
             if (err) throw err;
             res.status(403);
             res.contentType("text/plain")
@@ -101,9 +100,8 @@ app.post('/upload', upload.single('my-pic'), (req, res) => {
 
 ```
 // profile route
-app.get('/profile/:image', (req, res)=> {
-    var tempPath =  req.params.image;
-    var imagePath = tempPath.replace(/public/i, '');
+app.get('/profile/:imageName', (req, res)=> {
+    var imagePath =  '/upload/image/' + req.params.imageName;
     console.log(imagePath);
     res.render('profile', { imagePath: imagePath });
 });
